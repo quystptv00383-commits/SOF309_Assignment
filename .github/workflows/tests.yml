@@ -1,0 +1,100 @@
+name: Mini Shop Tests
+
+# Y5: tu dong chay test khi push / pull request; chay tay duoc (Run workflow) va chon chi chay smoke.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      smoke_only:
+        description: "Chi chay TestNG group smoke"
+        type: boolean
+        default: false
+
+jobs:
+  junit:
+    if: ${{ !inputs.smoke_only }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: JUnit 5 (Service)
+        run: mvn -B test -Pjunit
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-report
+          path: target/surefire-reports/
+
+  testng-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: TestNG - group smoke
+        run: mvn -B test -Ptestng -Dgroups=smoke
+      - name: Upload TestNG smoke report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testng-smoke-report
+          path: |
+            target/surefire-reports/
+            target/extent-reports/
+
+  testng:
+    if: ${{ !inputs.smoke_only }}
+    needs: testng-smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: TestNG - toan bo (smoke + regression)
+        run: mvn -B test -Ptestng
+      - name: Upload TestNG + Extent report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testng-report
+          path: |
+            target/surefire-reports/
+            target/extent-reports/
+
+  selenium:
+    if: ${{ !inputs.smoke_only }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      # Runner ubuntu co san Google Chrome; Selenium Manager tu tai chromedriver.
+      # Test tu khoi dong AppServer (Embedded Tomcat) tren cong 8080.
+      - name: Selenium E2E (headless)
+        run: mvn -B test -Pselenium -Dheadless=true
+      - name: Upload Selenium report + screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-report
+          path: |
+            target/surefire-reports/
+            target/extent-reports/
+            target/screenshots/

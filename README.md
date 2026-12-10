@@ -1,5 +1,7 @@
 # Mini Shop — Đề bài Kiểm thử Tự động (SOF309)
 
+> **Bài làm:** Test case & kết quả: [`testcase.md`](testcase.md) · Test Plan: [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) · Minh chứng AI (Y6): [`docs/AI_EVIDENCE.md`](docs/AI_EVIDENCE.md) · Hướng dẫn chạy & bảng bảo vệ: [`docs/HUONG_DAN.md`](docs/HUONG_DAN.md) · CI (Y5): [`.github/workflows/tests.yml`](.github/workflows/tests.yml)
+
 Dự án mẫu môn **SOF309 — Kiểm thử nâng cao cùng AI (Java)** sử dụng kiến trúc **Servlet – JSP + Embedded Tomcat + dữ liệu file CSV** (không cần cài đặt Tomcat ngoài hay Database).
 
 > **Nguyên tắc làm bài:** Sinh viên clone repository này về, **chỉ viết phần Test và Tài liệu** (tuyệt đối **không tự ý sửa code phần DEV** trong `src/main/`). Các test case phải được thiết kế bám sát đặc tả nghiệp vụ chuẩn trong `BUSINESS_RULES.md` và ghi nhận trung thực kết quả thực thi thực tế.

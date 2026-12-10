@@ -152,6 +152,14 @@
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <version>3.5.2</version>
+                        <!-- Ep surefire dung provider TestNG (neu khong se tu chon JUnit Platform va bo qua testng.xml) -->
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.apache.maven.surefire</groupId>
+                                <artifactId>surefire-testng</artifactId>
+                                <version>3.5.2</version>
+                            </dependency>
+                        </dependencies>
                         <configuration>
                             <suiteXmlFiles>
                                 <suiteXmlFile>testng.xml</suiteXmlFile>
@@ -160,6 +168,11 @@
                                 <property>
                                     <name>suitethreadpoolsize</name>
                                     <value>1</value>
+                                </property>
+                                <!-- Sinh TestNG HTML Report (index.html, emailable-report.html) -->
+                                <property>
+                                    <name>usedefaultlisteners</name>
+                                    <value>true</value>
                                 </property>
                             </properties>
                         </configuration>
