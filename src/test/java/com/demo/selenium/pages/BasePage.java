@@ -1,6 +1,8 @@
 package com.demo.selenium.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -35,7 +37,16 @@ public abstract class BasePage {
     protected void clickAndWaitReload(WebElement el) {
         WebElement oldPage = driver.findElement(By.tagName("html"));
         el.click();
-        wait.until(ExpectedConditions.stalenessOf(oldPage));
+        // Chrome moi bao "Node ... does not belong to the document" thay vi StaleElementReference -> coi moi loi la trang cu da mat
+        wait.until(d -> {
+            try {
+                oldPage.isEnabled();
+                return false;
+            } catch (WebDriverException gone) {
+                return true;
+            }
+        });
+        wait.until(d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
     }
 
     protected void clickAndWaitReload(By by) {
